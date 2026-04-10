@@ -1,6 +1,4 @@
-# db/seeds.rb
-
-puts "--- 🗑️  Cleaning Database ---"
+puts "--- Cleaning Database ---"
 Property.destroy_all
 Agent.destroy_all
 
@@ -14,9 +12,8 @@ agents = [
 puts "--- 🏠 Creating Property Listings ---"
 
 suburbs = ["Northside", "West End", "Riverside", "Downtown", "South Heights", "Oak Ridge"]
-types = [:house, :apartment, :townhouse, :studio] # Matching the enums in your model
+types = [:house, :apartment, :townhouse, :studio]
 
-# Specific high-quality examples to test search
 Property.create!(
   agent: agents.sample,
   title: "Modern Minimalist Loft",
@@ -56,13 +53,11 @@ Property.create!(
   internal_notes: "Great investment opportunity. Low HOA fees."
 )
 
-# Generate 40 more randomized realistic properties for pagination testing
 40.times do |i|
   type = types.sample
   beds = (type == :studio ? 1 : rand(2..6))
   baths = rand(1..beds)
   
-  # Logic to make prices somewhat realistic based on beds
   base_price = (beds * 200_000) + rand(50_000..500_000)
 
   Property.create!(
