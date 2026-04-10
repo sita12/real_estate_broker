@@ -1,0 +1,12 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: <%= Rails.application.credentials.dig(:database, :development, :name) %>
+
+test:
+  <<: *default
+  database: <%= Rails.application.credentials.dig(:database, :test, :name) %>
